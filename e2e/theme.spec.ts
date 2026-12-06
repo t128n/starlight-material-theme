@@ -46,19 +46,31 @@ test.describe('landing page', () => {
     await expect(page).toHaveScreenshot('landing-flat-light.png');
   });
 
+  test('flat, dark', async ({ page }) => {
+    await open(page, FLAT, '/', 'dark');
+    await expect(page).toHaveScreenshot('landing-flat-dark.png');
+  });
+
   test('contrast, light', async ({ page }) => {
     await open(page, CONTRAST, '/');
     await expect(page).toHaveScreenshot('landing-contrast-light.png');
   });
+
+  test('contrast, dark', async ({ page }) => {
+    await open(page, CONTRAST, '/', 'dark');
+    await expect(page).toHaveScreenshot('landing-contrast-dark.png');
+  });
 });
 
 test.describe('accessibility', () => {
-  for (const [name, base] of [
-    ['flat', FLAT],
-    ['contrast', CONTRAST],
+  for (const [name, base, theme] of [
+    ['flat light', FLAT, 'light'],
+    ['flat dark', FLAT, 'dark'],
+    ['contrast light', CONTRAST, 'light'],
+    ['contrast dark', CONTRAST, 'dark'],
   ] as const) {
     test(`no serious axe violations (${name})`, async ({ page }) => {
-      await open(page, base, '/getting-started/');
+      await open(page, base, '/getting-started/', theme);
       const results = await new AxeBuilder({ page })
         .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
         // Starlight's search button includes hidden shortcode text that axe reports as a label mismatch.
@@ -74,15 +86,17 @@ test.describe('accessibility', () => {
     });
   }
 
-  test('landing hero is accessible', async ({ page }) => {
-    await open(page, CONTRAST, '/');
-    const results = await new AxeBuilder({ page })
-      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-      .disableRules(['label-content-name-mismatch'])
-      .analyze();
-    const serious = results.violations.filter(
-      (violation) => violation.impact === 'serious' || violation.impact === 'critical'
-    );
-    expect(serious.map((violation) => `${violation.id}: ${violation.nodes.length} nodes`)).toEqual([]);
-  });
+  for (const theme of ['light', 'dark'] as const) {
+    test(`landing hero is accessible (${theme})`, async ({ page }) => {
+      await open(page, CONTRAST, '/', theme);
+      const results = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+        .disableRules(['label-content-name-mismatch'])
+        .analyze();
+      const serious = results.violations.filter(
+        (violation) => violation.impact === 'serious' || violation.impact === 'critical'
+      );
+      expect(serious.map((violation) => `${violation.id}: ${violation.nodes.length} nodes`)).toEqual([]);
+    });
+  }
 });

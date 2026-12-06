@@ -6,6 +6,7 @@ export interface MaterialPalette {
   darkAccentHigh: string;
   darkLow: string;
   onPrimary: string;
+  onDarkAccent: string;
 }
 
 interface Hsl {
@@ -83,14 +84,16 @@ function relativeLuminance(hex: string): number {
 
 export function buildPalette(primary: string): MaterialPalette {
   const { h, s, l } = toHsl(primary);
+  const darkAccent = fromHsl({ h, s, l: l + (100 - l) * 0.55 });
   return {
     primary,
     primary700: fromHsl({ h, s, l: l * 0.72 }),
     primary50: fromHsl({ h, s: Math.min(s, 60), l: 93 }),
-    darkAccent: fromHsl({ h, s, l: l + (100 - l) * 0.55 }),
+    darkAccent,
     darkAccentHigh: fromHsl({ h, s, l: l + (100 - l) * 0.7 }),
     darkLow: fromHsl({ h, s: Math.min(s, 70), l: 18 }),
-    onPrimary: relativeLuminance(primary) > 0.45 ? '#000000' : '#ffffff',
+    onPrimary: relativeLuminance(primary) > 0.179 ? '#000000' : '#ffffff',
+    onDarkAccent: relativeLuminance(darkAccent) > 0.179 ? '#000000' : '#ffffff',
   };
 }
 
@@ -116,5 +119,6 @@ export function paletteCss(palette: MaterialPalette): string {
   --m2-chrome-nav: ${palette.primary700};
   --m2-chrome-sidebar: ${palette.primary700};
   --m2-on-chrome: #ffffff;
+  --m2-on-primary: ${palette.onDarkAccent};
 }`;
 }
