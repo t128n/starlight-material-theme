@@ -304,8 +304,8 @@ starlight-theme-select select {
 }
 
 .sidebar-content {
-  padding: 2rem var(--sl-sidebar-pad-x) 2rem;
-  gap: 1.5rem;
+  padding: 1rem 1rem 2rem;
+  gap: 1.25rem;
 }
 
 .sidebar-content ul {
@@ -318,7 +318,7 @@ starlight-theme-select select {
 
 .sidebar-content ul ul {
   margin: 0;
-  padding-inline-start: 0.75rem;
+  padding-inline-start: 0;
 }
 
 .sidebar-content ul ul li {
@@ -328,8 +328,11 @@ starlight-theme-select select {
 }
 
 .sidebar-content a {
+  display: block;
+  width: 100%;
+  margin-inline: 0;
   border-radius: 4px;
-  padding: 0.5rem 0.75rem;
+  padding: 0.5rem;
   font-size: 0.875rem;
   line-height: 1.25rem;
   color: var(--sl-color-gray-2);
@@ -349,7 +352,7 @@ starlight-theme-select select {
 }
 
 .sidebar-content summary {
-  padding: 0.5rem 0.75rem;
+  padding: 0.5rem;
   border-radius: 4px;
   color: var(--sl-color-gray-2);
 }
@@ -614,6 +617,7 @@ starlight-theme-select select {
   margin-inline-start: -2px;
   padding: 0.25rem 0 0.25rem 0.75rem;
   border-inline-start: 2px solid transparent;
+  border-radius: 0;
   color: var(--sl-color-gray-2);
   font-size: 0.8125rem;
   line-height: 1.25rem;
