@@ -15,13 +15,15 @@ Rules learned from user review on 2026-12-06. Prototype source: `prototype/m2-ui
 - Flat surfaces use hairlines; elevation only on hover (1dp → 4dp) and contrast header (4dp).
 - Cards: 1px outline, 4px radius, 40px tonal icon circle, elevation on hover.
 
-## Review findings (2026-12-06, fixes delegated)
+## Review findings (2026-12-06)
 
-- TOC: draw one continuous 2px rail on the list; only the active item gets an accent segment. Per-link borders read as broken brackets.
-- Sidebar: hover should be text-only or a barely visible tint; a solid grey rounded block competes with the active pill.
-- Header: centre the search field between title and actions at desktop widths; left-aligned search leaves a dead gap.
-- Content: no horizontal divider between stacked content panels — it currently draws a line directly under the H1.
-- Code: terminal frames should not show an empty window bar with three dots; keep a flat 4dp tonal block. File-title frames may keep a title but flattened.
+All six issues below were fixed on 2026-12-06 in `feat/theme-package@9568098`, with snapshots refreshed and 15 tests passing:
+
+- TOC: one continuous 2px rail on the list; only the active item gets an accent segment. Per-link borders read as broken brackets.
+- Sidebar: hover is text-only; a solid grey rounded block competed with the active pill.
+- Header: search centred between title and actions at desktop widths; left-aligned search left a dead gap.
+- Content: no horizontal divider between stacked content panels — it drew a line directly under the H1.
+- Code: terminal frames hide the empty window bar with three dots; flat 4dp tonal block. File-title frames keep a flattened title bar.
 
 ## Related
 

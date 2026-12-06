@@ -10,7 +10,7 @@ As of `feat/theme-package@105bec7` (2026-12-06):
 
 ## Known limitations
 
-- Pagefind search is production-only. Starlight's dev modal says so. A `mise run preview` task was requested on 2026-12-06 (build + static serve) so search can be tested locally; verify it exists before citing it as done.
+- Pagefind search is production-only. Starlight's dev modal says so. `mise run preview` (added 2026-12-06 at `9568098`) builds the flat docs and serves `docs/dist` on :4321 so search can be tested; `/pagefind/pagefind.js` returns 200.
 - Visual snapshots are macOS-only on purpose. Regenerate on another platform only after deciding to add that platform's baselines.
 
 ## Related

@@ -11,7 +11,8 @@ As of `feat/theme-package@105bec7` (2026-12-06), the plugin lives in `packages/s
 ## Selector traps
 
 - Starlight's app bar is `<header class="header">` containing an inner `div.header`; Expressive Code frames also use `.header`. Theme rules must use `header.header` or they restyle code-frame toolbars (bug fixed at `105bec7`).
-- Do not repurpose `--sl-color-bg-nav` for the contrast chrome: Expressive Code consumes it, which turned code headers purple. Contrast sets `background-color` on `header.header` and `#starlight__sidebar` directly.
+- Don't repurpose `--sl-color-bg-nav` for the contrast chrome: Expressive Code consumes it, which turned code headers purple. Contrast sets `background-color` on `header.header` and `#starlight__sidebar` directly.
+- Expressive Code also uses `.frame.is-terminal` and `.has-title`; terminal headers are hidden at `9568098`, title bars flattened. Keep frame rules scoped so future components don't inherit them.
 - Starlight's layout math sizes the TOC column from `--sl-sidebar-width`; cap `.right-sidebar-container` to that width and add left padding to `.main-pane` to keep the rail from hugging content.
 
 ## Related
