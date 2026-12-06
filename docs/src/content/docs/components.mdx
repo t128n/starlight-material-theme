@@ -1,0 +1,61 @@
+---
+title: Components
+description: How Starlight components render in the Material 2 theme.
+---
+
+import { Card, CardGrid, LinkButton } from '@astrojs/starlight/components';
+
+Starlight's existing components are restyled rather than replaced. Cards, buttons, asides, tables and code blocks all inherit the M2 surfaces.
+
+## Cards
+
+<CardGrid>
+  <Card title="Flat by default" icon="setting">
+    Cards use a 1dp outline. Elevation appears on hover, following M2's 1dp → 4dp step.
+  </Card>
+  <Card title="Tonal icons" icon="puzzle">
+    Icons sit in a 40dp circle on the primary tonal surface.
+  </Card>
+  <Card title="Three columns" icon="rocket">
+    Card grids expand to three columns at 60rem, matching the M2 8dp grid.
+  </Card>
+</CardGrid>
+
+## Buttons
+
+<LinkButton href="/getting-started/" icon="right-arrow">Primary button</LinkButton>
+<LinkButton href="/theming/" variant="secondary">Secondary</LinkButton>
+<LinkButton href="/reference/configuration/" variant="minimal">Minimal</LinkButton>
+
+Buttons are 4dp corner radius, uppercase, 14dp with 0.89px tracking. Shadow steps from 2dp to 4dp on hover.
+
+## Asides
+
+:::note
+Notes use the primary tonal surface with a 4dp leading rule.
+:::
+
+:::tip[Shortcuts]
+Search is still Pagefind: press <kbd>⌘</kbd> <kbd>K</kbd> anywhere.
+:::
+
+:::caution
+If you override `--sl-color-accent` after the plugin's generated palette, dark mode keeps the plugin's derived accent unless you override it too.
+:::
+
+## Tables and code
+
+| Token             | M2 role         | Default    |
+| ----------------- | --------------- | ---------- |
+| `--sl-color-bg`   | Surface         | `#FFFFFF`  |
+| `--sl-color-text` | High emphasis   | `rgba(0,0,0,.87)` |
+| `--sl-font`       | Roboto          | `'Roboto'` |
+
+```ts
+import material from 'starlight-material-theme';
+
+material({
+  primary: '#6200ee',
+  chrome: 'contrast',
+});
+```

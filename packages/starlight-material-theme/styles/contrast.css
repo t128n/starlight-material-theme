@@ -1,0 +1,151 @@
+/* Starlight Material 2 theme — high-contrast chrome.
+   Loaded by the plugin when `chrome: 'contrast'`. */
+
+:root {
+  --sl-color-hairline-shade: transparent;
+}
+
+header.header {
+  background-color: var(--m2-chrome-nav);
+  border-bottom: 0;
+  box-shadow: var(--m2-shadow-4);
+}
+
+#starlight__sidebar {
+  background-color: var(--m2-chrome-sidebar);
+  border-inline-end: 0;
+}
+
+header.header .site-title img {
+  display: none;
+}
+
+header.header .site-title::before {
+  content: 'SL';
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 6px;
+  background-color: var(--m2-on-chrome);
+  color: var(--m2-chrome-nav);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+header.header .site-title,
+header.header .site-title span {
+  color: var(--m2-on-chrome);
+}
+
+header.header .site-title:hover {
+  color: var(--m2-on-chrome);
+  opacity: 0.88;
+}
+
+header.header .site-title img {
+  filter: brightness(0) invert(1);
+}
+
+header.header .social-icons a,
+header.header starlight-theme-select label {
+  color: color-mix(in srgb, var(--m2-on-chrome) 78%, transparent);
+}
+
+header.header .social-icons a:hover,
+header.header starlight-theme-select label:hover {
+  color: var(--m2-on-chrome);
+}
+
+header.header starlight-theme-select label:hover {
+  background-color: color-mix(in srgb, var(--m2-on-chrome) 12%, transparent);
+}
+
+header.header .social-icons::after {
+  border-color: color-mix(in srgb, var(--m2-on-chrome) 30%, transparent);
+}
+
+header.header starlight-theme-select select {
+  color: inherit;
+}
+
+header.header starlight-theme-select option {
+  background: var(--m2-chrome-nav);
+  color: var(--m2-on-chrome);
+}
+
+@media (min-width: 50rem) {
+  header.header button[data-open-modal] {
+    background-color: color-mix(in srgb, var(--m2-on-chrome) 16%, transparent);
+    border-bottom-color: color-mix(in srgb, var(--m2-on-chrome) 45%, transparent);
+    color: var(--m2-on-chrome);
+  }
+
+  header.header button[data-open-modal]:hover {
+    background-color: color-mix(in srgb, var(--m2-on-chrome) 24%, transparent);
+    border-bottom-color: var(--m2-on-chrome);
+    color: var(--m2-on-chrome);
+  }
+
+  header.header button[data-open-modal] > kbd {
+    background-color: color-mix(in srgb, var(--m2-on-chrome) 18%, transparent);
+    border-color: color-mix(in srgb, var(--m2-on-chrome) 45%, transparent);
+    color: var(--m2-on-chrome);
+  }
+}
+
+#starlight__sidebar {
+  border-inline-end: 0;
+}
+
+#starlight__sidebar .sidebar-content,
+#starlight__sidebar .sidebar-content a,
+#starlight__sidebar .sidebar-content summary {
+  color: color-mix(in srgb, var(--m2-on-chrome) 78%, transparent);
+}
+
+#starlight__sidebar .sidebar-content a.large {
+  color: color-mix(in srgb, var(--m2-on-chrome) 78%, transparent);
+}
+
+#starlight__sidebar .sidebar-content summary .large {
+  color: color-mix(in srgb, var(--m2-on-chrome) 62%, transparent);
+}
+
+#starlight__sidebar .sidebar-content a:hover,
+#starlight__sidebar .sidebar-content summary:hover {
+  background-color: color-mix(in srgb, var(--m2-on-chrome) 12%, transparent);
+  color: var(--m2-on-chrome);
+}
+
+#starlight__sidebar .sidebar-content a[aria-current='page'] {
+  background-color: color-mix(in srgb, var(--m2-on-chrome) 18%, transparent);
+  color: var(--m2-on-chrome);
+}
+
+#starlight__sidebar .sidebar-content .sl-badge {
+  background-color: color-mix(in srgb, var(--m2-on-chrome) 20%, transparent);
+  border-color: transparent;
+  color: var(--m2-on-chrome);
+}
+
+#starlight__sidebar .sidebar-content a[aria-current='page'] .sl-badge {
+  background-color: transparent;
+  border-color: currentColor;
+}
+
+#starlight__sidebar .sidebar-content a[aria-current='page'] .sl-badge {
+  color: var(--m2-on-chrome);
+}
+
+/* The floating mobile menu button sits on top of the app bar. */
+@media (max-width: 49.99rem) {
+  .sl-menu-button,
+  :root[data-theme='light'] .sl-menu-button {
+    background-color: var(--m2-on-chrome);
+    color: var(--m2-chrome-nav);
+    box-shadow: var(--m2-shadow-2);
+  }
+}

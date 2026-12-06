@@ -1,0 +1,26 @@
+[tools]
+bun = "1.4.4"
+
+[tasks.install]
+description = "Install workspace dependencies"
+run = "bun install"
+
+[tasks.dev]
+description = "Run the docs demo with the theme"
+run = "bun run dev"
+
+[tasks.build]
+description = "Build the docs demo"
+run = "bun run build"
+
+[tasks.check]
+description = "Type-check the plugin through the docs build"
+run = "bun run check"
+
+[tasks.test]
+description = "Build both chrome variants and run visual + a11y tests"
+run = "bun run test"
+
+[tasks."test:update"]
+description = "Refresh Playwright snapshots"
+run = "bun run test:update"

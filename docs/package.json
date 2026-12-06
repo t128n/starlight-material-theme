@@ -1,0 +1,20 @@
+{
+  "name": "@starlight-material/docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@astrojs/starlight": "^0.43.2",
+    "@fontsource/roboto": "^5.2.5",
+    "@fontsource/roboto-mono": "^5.2.5",
+    "astro": "^7.4.14",
+    "starlight-material-theme": "workspace:*",
+    "typescript": "^5.9.0"
+  }
+}

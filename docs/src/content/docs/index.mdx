@@ -1,0 +1,66 @@
+---
+title: Documentation with Material's rhythm
+description: A Material Design 2 theme for Astro Starlight — Roboto, tonal purple, elevation and 8dp spacing without forking Starlight.
+template: splash
+hero:
+  tagline: Roboto, a 24dp baseline grid, tonal purple and paper-like surfaces — a Starlight theme that leaves search, routing and i18n intact.
+  actions:
+    - text: Get started
+      link: /getting-started/
+      icon: right-arrow
+    - text: Configuration
+      link: /reference/configuration/
+      variant: secondary
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+## Material where it shows, Starlight where it counts
+
+The theme is a Starlight plugin, not a fork. It maps Starlight's design tokens onto Material 2 palette roles, then restyles the shell: app bar, rail, search field, type ramp and surfaces.
+
+<CardGrid>
+  <Card title="The M2 type ramp" icon="puzzle">
+    34 / 24 / 20 / 16 / 14 with uppercase 14dp buttons and 1.5px overlines.
+  </Card>
+  <Card title="Surfaces and dividers" icon="setting">
+    1dp paper, 4dp on hover, 8dp for overlays — borders only where M2 uses them.
+  </Card>
+  <Card title="Token bridge" icon="rocket">
+    Starlight's `--sl-color-*` variables map onto M2 roles, so existing plugins keep working.
+  </Card>
+</CardGrid>
+
+## Two lines, then pick a primary
+
+The plugin derives the 50–900 ramp, on-colour pairings and the dark-theme accent from one seed. Baseline purple stays the default.
+
+```sh
+bun add starlight-material-theme
+```
+
+```js
+// astro.config.mjs
+import starlight from '@astrojs/starlight';
+import material from 'starlight-material-theme';
+
+export default defineConfig({
+  integrations: [
+    starlight({
+      plugins: [material({ primary: '#6200ee', chrome: 'flat' })],
+    }),
+  ],
+});
+```
+
+## Choose your chrome
+
+`chrome: 'flat'` keeps white surfaces and puts the accent in links and controls. `chrome: 'contrast'` colours the app bar and rail with the primary palette.
+
+Both variants work in light and dark mode. Change the value and rebuild — no runtime JavaScript is involved.
+
+## Kept from Starlight
+
+- **Search** — Pagefind indexing, <kbd>⌘</kbd> <kbd>K</kbd> and result ranking are untouched.
+- **i18n** — Every locale and RTL layout inherits the M2 type ramp.
+- **Fast by default** — One stylesheet and a generated palette; no client-side theme runtime.
