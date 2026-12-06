@@ -169,6 +169,18 @@ button[data-open-modal] {
 }
 
 @media (min-width: 50rem) {
+  /* Centre the search field in the free space between title and actions instead
+     of parking it next to the title. */
+  header .header > div:has(> site-search) {
+    justify-content: center;
+    min-width: 0;
+  }
+
+  header .header site-search button[data-open-modal] {
+    width: 100%;
+    max-width: 20rem;
+  }
+
   button[data-open-modal] {
     max-width: 20rem;
     height: 2.5rem;
@@ -307,8 +319,10 @@ starlight-theme-select select {
   color: var(--sl-color-gray-2);
 }
 
-.sidebar-content a:hover {
-  background-color: var(--m2-hover);
+/* Hover is a text-state only: a tinted block would compete with the active pill. */
+.sidebar-content a:hover,
+.sidebar-content summary:hover {
+  background-color: transparent;
   color: var(--sl-color-text);
 }
 
@@ -322,11 +336,6 @@ starlight-theme-select select {
   padding: 0.5rem 0.75rem;
   border-radius: 4px;
   color: var(--sl-color-gray-2);
-}
-
-.sidebar-content summary:hover {
-  background-color: var(--m2-hover);
-  color: var(--sl-color-text);
 }
 
 .sidebar-content summary .large {
@@ -386,6 +395,11 @@ starlight-theme-select select {
 
 .content-panel {
   padding-block: 1.5rem;
+}
+
+/* Stacked panels read as one surface: separate them with spacing, not a rule. */
+.content-panel + .content-panel {
+  border-top: 0;
 }
 
 .content-panel:first-of-type {
@@ -487,6 +501,54 @@ starlight-theme-select select {
   background-color: var(--m2-hover);
 }
 
+/* ---------- code frames ---------- */
+
+/* Flat 4dp tonal surfaces: no elevation, no chrome-derived gradients. */
+.expressive-code .frame {
+  border-radius: 4px;
+  box-shadow: none;
+}
+
+/* Terminal blocks need no window bar: drop the empty title bar and its dots. */
+.expressive-code .frame.is-terminal .header {
+  display: none;
+}
+
+.expressive-code .frame.is-terminal pre {
+  border-top: var(--ec-brdWd) solid var(--ec-brdCol);
+  border-radius: 4px;
+}
+
+/* File-title frames keep the title, but as a flat tonal bar rather than a tab. */
+.expressive-code .frame.has-title:not(.is-terminal) .header {
+  display: flex;
+  padding-inline-start: 0;
+  border: var(--ec-brdWd) solid var(--ec-brdCol);
+  border-bottom: 1px solid var(--sl-color-hairline);
+  border-radius: 4px 4px 0 0;
+  background: var(--sl-color-bg-inline-code);
+  background-image: none;
+}
+
+.expressive-code .frame.has-title:not(.is-terminal) .header::before {
+  display: none;
+}
+
+.expressive-code .frame.has-title:not(.is-terminal) .title {
+  margin: 0;
+  padding: 0.5rem 0.875rem;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--sl-color-gray-2);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.expressive-code .frame.has-title:not(.is-terminal) .title::after {
+  display: none;
+}
+
 /* Asides become M2 notes: 4dp rule, tonal surface. */
 .starlight-aside {
   border-radius: 0 4px 4px 0;
@@ -523,10 +585,17 @@ starlight-theme-select select {
   margin-bottom: 0.5rem;
 }
 
+/* One continuous rail on the list; only the active item draws an accent segment
+   over it, so the marker no longer breaks into disjoint brackets per link. */
+.right-sidebar-panel nav > ul {
+  border-inline-start: 2px solid var(--sl-color-hairline);
+}
+
 .right-sidebar-panel a {
   display: block;
+  margin-inline-start: -2px;
   padding: 0.25rem 0 0.25rem 0.75rem;
-  border-inline-start: 2px solid var(--sl-color-hairline);
+  border-inline-start: 2px solid transparent;
   color: var(--sl-color-gray-2);
   font-size: 0.8125rem;
   line-height: 1.25rem;
@@ -538,7 +607,7 @@ starlight-theme-select select {
 }
 
 .right-sidebar-panel a[aria-current='true'] {
-  border-color: var(--sl-color-accent);
+  border-inline-start-color: var(--sl-color-accent);
   color: var(--sl-color-text-accent);
   font-weight: 500;
 }

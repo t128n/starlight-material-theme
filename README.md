@@ -50,9 +50,12 @@ Add Roboto with Fontsource (optional but recommended):
 ```sh
 mise run install   # bun install
 mise run dev       # docs demo at localhost:4321
+mise run preview   # build flat docs and serve docs/dist at localhost:4321
 mise run check     # astro check
 mise run test      # build flat + contrast, Playwright snapshots + axe
 ```
+
+Search is indexed by Pagefind at build time, so it does not work under `astro dev`. Use `mise run preview` when you want to try the search modal locally.
 
 Contrast chrome locally:
 

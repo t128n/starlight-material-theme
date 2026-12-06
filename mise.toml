@@ -9,6 +9,10 @@ run = "bun install"
 description = "Run the docs demo with the theme"
 run = "bun run dev"
 
+[tasks.preview]
+description = "Build the docs (flat) and serve the searchable site at http://localhost:4321"
+run = "M2_CHROME=flat M2_OUT=dist bun run --cwd docs build && bun scripts/static-server.ts docs/dist 4321"
+
 [tasks.build]
 description = "Build the docs demo"
 run = "bun run build"

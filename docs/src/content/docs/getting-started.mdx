@@ -57,4 +57,8 @@ Skipping the fonts is fine: the theme falls back to the system sans stack.
 
 Start the dev server and open any docs page. The app bar, rail, search field and content column should all switch to the M2 ramp. Then try dark mode from the theme select.
 
+:::note
+Starlight indexes search with Pagefind at build time, so the search dialog in `astro dev` only reports that search is unavailable. To try real search locally, run `mise run preview`: it builds the flat docs and serves `docs/dist` on http://localhost:4321.
+:::
+
 Next: pick a [primary colour](/theming/) or switch to the [contrast chrome](/theming/#chrome).

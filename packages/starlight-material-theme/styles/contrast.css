@@ -116,7 +116,7 @@ header.header starlight-theme-select option {
 
 #starlight__sidebar .sidebar-content a:hover,
 #starlight__sidebar .sidebar-content summary:hover {
-  background-color: color-mix(in srgb, var(--m2-on-chrome) 12%, transparent);
+  background-color: transparent;
   color: var(--m2-on-chrome);
 }
 
