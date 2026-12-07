@@ -1,0 +1,36 @@
+---
+title: Variants
+description: Flat and contrast chrome in light and dark, captured with webreel.
+---
+
+export const base = import.meta.env.BASE_URL;
+export const asset = (file) => `${base.replace(/\/$/, "")}/variants/${file}`;
+
+The theme has two chromes, **flat** and **contrast**, each in light and dark. This site is deployed as flat light; the captures below show the other variants.
+
+## Flat, dark
+
+<video class="variant-video" controls poster={asset('flat-dark.png')} src={asset('flat-dark.mp4')} />
+
+<div class="variants-grid">
+  <img src={asset('flat-dark-landing.png')} alt="Flat chrome, dark theme: landing page" />
+  <img src={asset('flat-dark-docs.png')} alt="Flat chrome, dark theme: docs page" />
+</div>
+
+## Contrast, light
+
+<video class="variant-video" controls poster={asset('contrast-light.png')} src={asset('contrast-light.mp4')} />
+
+<div class="variants-grid">
+  <img src={asset('contrast-light-landing.png')} alt="Contrast chrome, light theme: landing page" />
+  <img src={asset('contrast-light-docs.png')} alt="Contrast chrome, light theme: docs page" />
+</div>
+
+## Contrast, dark
+
+<video class="variant-video" controls poster={asset('contrast-dark.png')} src={asset('contrast-dark.mp4')} />
+
+<div class="variants-grid">
+  <img src={asset('contrast-dark-landing.png')} alt="Contrast chrome, dark theme: landing page" />
+  <img src={asset('contrast-dark-docs.png')} alt="Contrast chrome, dark theme: docs page" />
+</div>

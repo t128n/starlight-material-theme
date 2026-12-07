@@ -1,0 +1,18 @@
+.variant-video {
+  width: 100%;
+  margin-block: 1rem;
+  border-radius: 4px;
+}
+
+.variants-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-block: 1rem;
+}
+
+.variants-grid img {
+  width: 100%;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 4px;
+}
