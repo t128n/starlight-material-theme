@@ -1,5 +1,33 @@
+@import 'material-symbols/outlined.css';
+
 /* Starlight Material 2 theme — tokens, layout and component styling.
    Unlayered on purpose: it must win over Starlight's cascade layers. */
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  overflow: hidden;
+  font-size: inherit;
+  line-height: 1;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* Heading anchor links are rendered by a markdown plugin, not Starlight's Icon. */
+.sl-anchor-icon svg {
+  display: none;
+}
+
+.sl-anchor-icon::before {
+  content: 'link';
+  font-family: 'Material Symbols Outlined';
+  font-size: 1rem;
+  line-height: 1;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
 
 :root {
   /* M2 baseline fallbacks; the plugin overrides these via a generated <style>. */
@@ -692,6 +720,9 @@ starlight-theme-select select {
   border-radius: 50%;
   background-color: var(--m2-active);
   color: var(--sl-color-text-accent);
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
 }
 
 /* ---------- buttons ---------- */

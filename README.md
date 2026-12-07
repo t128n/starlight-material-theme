@@ -7,6 +7,7 @@ Roboto type ramp, tonal purple, 8dp rhythm and M2 elevation — applied to Starl
 - **Flat or contrast chrome** — white surfaces, or a primary-coloured app bar and sidebar.
 - **One seed colour** — pass any hex primary; the palette, dark accent and chrome tones are derived.
 - **Light and dark** — M2 dark surfaces (`#121212`), no runtime theme script.
+- **Material Symbols** — Starlight's interface icons mapped to the Material icon set; brand marks stay.
 - **Starlight intact** — Pagefind search, i18n, routing and plugins keep working.
 
 ## Install
