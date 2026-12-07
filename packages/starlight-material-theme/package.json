@@ -10,9 +10,12 @@
     "./styles/contrast": "./styles/contrast.css",
     "./package.json": "./package.json"
   },
-  "files": ["index.ts", "libs", "styles", "README.md"],
+  "files": ["index.ts", "libs", "integrations", "components", "styles", "README.md"],
   "sideEffects": ["*.css"],
   "keywords": ["starlight", "theme", "material", "material-design", "astro", "documentation"],
+  "dependencies": {
+    "material-symbols": "^0.50.0"
+  },
   "peerDependencies": {
     "@astrojs/starlight": "^0.43.0"
   },

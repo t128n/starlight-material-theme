@@ -62,6 +62,19 @@ test.describe('landing page', () => {
   });
 });
 
+test.describe('icons', () => {
+  test('interface icons use Material Symbols', async ({ page }) => {
+    await open(page, FLAT, '/getting-started/');
+    const icon = page.locator('.material-symbols-outlined').first();
+    await expect(icon).toBeVisible();
+    await expect(icon).toHaveCSS('font-family', /Material Symbols Outlined/);
+    expect(
+      await page.evaluate(() => document.fonts.check('24px "Material Symbols Outlined"')),
+      'Material Symbols font is loaded'
+    ).toBe(true);
+  });
+});
+
 test.describe('accessibility', () => {
   for (const [name, base, theme] of [
     ['flat light', FLAT, 'light'],

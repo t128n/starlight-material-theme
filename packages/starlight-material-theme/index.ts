@@ -1,5 +1,6 @@
 import type { StarlightPlugin } from '@astrojs/starlight/types';
 
+import { materialIcons } from './integrations/icons';
 import { buildPalette, isHexColor, paletteCss } from './libs/palette';
 
 export interface StarlightMaterialThemeOptions {
@@ -22,7 +23,9 @@ export default function starlightMaterialTheme(
   return {
     name: 'starlight-material-theme',
     hooks: {
-      'config:setup'({ config, logger, updateConfig }) {
+      'config:setup'({ config, logger, updateConfig, addIntegration }) {
+        addIntegration(materialIcons());
+
         const requested = options.primary ?? DEFAULT_PRIMARY;
         if (!isHexColor(requested)) {
           logger.warn(`Invalid primary colour "${requested}", falling back to ${DEFAULT_PRIMARY}.`);
