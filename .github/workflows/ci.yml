@@ -1,0 +1,19 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    # macOS keeps the Playwright snapshots and font rasterisation identical to the
+    # committed baselines; Linux would require a second set of Linux-only images.
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: jdx/mise-action@v2
+      - run: mise run install
+      - run: bunx playwright install chromium
+      - run: mise run check
+      - run: mise run test

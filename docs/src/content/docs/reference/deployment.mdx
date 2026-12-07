@@ -1,0 +1,27 @@
+---
+title: Deployment
+description: Build and host a Starlight site using the Material 2 theme.
+---
+
+The theme is build-time only. Deploy the generated `dist/` folder to any static host.
+
+## Build
+
+```sh
+bun run build
+```
+
+The demo in this repository builds two variants for visual testing:
+
+```sh
+M2_CHROME=flat bun run --cwd docs build
+M2_CHROME=contrast bun run --cwd docs build
+```
+
+## Static hosts
+
+- **GitHub Pages** — set `site` in `astro.config.mjs`, run the build, publish `dist/`.
+- **Netlify / Vercel** — build command `bun run build`, output `dist`.
+- **Cloudflare Pages** — same, with Bun as the package manager.
+
+No server runtime, database or client-side theme script is required.

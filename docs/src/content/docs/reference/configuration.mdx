@@ -1,0 +1,43 @@
+---
+title: Configuration
+description: Plugin options for the Material 2 Starlight theme.
+---
+
+## Options
+
+### `primary`
+
+- **Type:** `string` (hex)
+- **Default:** `#6200ee`
+
+Seed colour for the M2 palette. The plugin derives the 700 and 50 tones, the dark-mode accent and the contrast chrome surfaces from it.
+
+### `chrome`
+
+- **Type:** `'flat' | 'contrast'`
+- **Default:** `'flat'`
+
+`flat` keeps white/near-black app bar and sidebar surfaces. `contrast` fills both with the primary palette and switches text, icons and the logo to white.
+
+## Generated variables
+
+The plugin adds one `<style>` tag to every page. It sets:
+
+| Variable                | Used for                          |
+| ----------------------- | --------------------------------- |
+| `--sl-color-accent`     | Primary 500, links and controls   |
+| `--sl-color-accent-high`| Primary 700, hover and rail       |
+| `--sl-color-accent-low` | Primary 50, tonal backgrounds     |
+| `--m2-chrome-nav`       | Contrast app bar                  |
+| `--m2-chrome-sidebar`   | Contrast sidebar                  |
+| `--m2-on-primary`       | Text on primary buttons           |
+
+Override any of them in your own CSS after Starlight loads to customise further.
+
+## Expressive Code
+
+The plugin sets Material's light and dark Shiki themes and a 4dp frame radius. Pass your own `expressiveCode` config to Starlight to override those values — user options win.
+
+## Peer version
+
+The theme targets Starlight `>=0.43.0`. It uses Starlight's public CSS variables and config hooks only; no internal components are overridden.

@@ -1,0 +1,64 @@
+---
+title: Getting started
+description: Install the Material 2 theme for Starlight and set a primary colour.
+---
+
+Material 2 for Starlight is a plugin that ships CSS tokens and a small amount of generated palette CSS. It does not override Starlight components, so routing, i18n and search keep working.
+
+## Install
+
+```sh
+bun add starlight-material-theme
+```
+
+Add the plugin to your Starlight config:
+
+```js
+// astro.config.mjs
+import { defineConfig } from 'astro/config';
+import starlight from '@astrojs/starlight';
+import material from 'starlight-material-theme';
+
+export default defineConfig({
+  integrations: [
+    starlight({
+      title: 'My docs',
+      plugins: [material()],
+    }),
+  ],
+});
+```
+
+## Add Roboto
+
+The theme sets Roboto as Starlight's font, but it does not bundle the font files. Install them once:
+
+```sh
+bun add @fontsource/roboto @fontsource/roboto-mono
+```
+
+```css
+/* src/styles/fonts.css */
+@import '@fontsource/roboto/400.css';
+@import '@fontsource/roboto/500.css';
+@import '@fontsource/roboto-mono/400.css';
+```
+
+```js
+// astro.config.mjs — inside starlight({ ... })
+customCss: ['./src/styles/fonts.css'],
+```
+
+:::note
+Skipping the fonts is fine: the theme falls back to the system sans stack.
+:::
+
+## Check the result
+
+Start the dev server and open any docs page. The app bar, rail, search field and content column should all switch to the M2 ramp. Then try dark mode from the theme select.
+
+:::note
+Starlight indexes search with Pagefind at build time, so the search dialog in `astro dev` only reports that search is unavailable. To try real search locally, run `mise run preview`: it builds the flat docs and serves `docs/dist` on http://localhost:4321.
+:::
+
+Next: pick a [primary colour](/theming/) or switch to the [contrast chrome](/theming/#chrome).

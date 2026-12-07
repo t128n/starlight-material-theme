@@ -1,0 +1,48 @@
+---
+title: Theming
+description: Configure the Material 2 primary colour, chrome treatment and dark mode.
+---
+
+## Primary colour
+
+Pass any hex colour as `primary`. The plugin derives the light and dark accents plus the tonal surfaces from it:
+
+```js
+material({ primary: '#00695c' });
+```
+
+The default is the Material baseline purple, `#6200ee`. The derived values are injected as CSS custom properties, so they can still be overridden in your own stylesheet.
+
+## Chrome
+
+`chrome` selects how much of the shell is coloured:
+
+| Value        | App bar                        | Sidebar                        |
+| ------------ | ------------------------------ | ------------------------------ |
+| `flat`       | Surface colour, 1dp hairline   | Surface colour, 1dp hairline   |
+| `contrast`   | Primary 500                    | Primary 700                    |
+
+```js
+material({ chrome: 'contrast' });
+```
+
+The contrast chrome keeps white-on-primary text and swaps the logo to a white silhouette. Both variants honour light and dark mode.
+
+## Dark mode
+
+Material 2 dark surfaces (`#121212`) replace the white ones when Starlight's theme select is set to dark or auto. Elevation is expressed through tonal surfaces rather than shadows.
+
+## Type and spacing
+
+The theme maps Starlight's text variables onto the M2 ramp. Override them after the plugin's stylesheet if you need a different scale:
+
+```css
+:root {
+  --sl-text-h1: 2rem;
+  --sl-content-width: 48rem;
+}
+```
+
+## Fonts
+
+Roboto is not bundled. See [Getting started](/getting-started/#add-roboto) for the two-line Fontsource setup. The fallback is the system sans stack.
