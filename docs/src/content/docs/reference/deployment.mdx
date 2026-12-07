@@ -20,7 +20,12 @@ M2_CHROME=contrast bun run --cwd docs build
 
 ## Static hosts
 
-- **GitHub Pages** — set `site` in `astro.config.mjs`, run the build, publish `dist/`.
+- **GitHub Pages** — deployed by `.github/workflows/deploy.yml` on every push to `main`. The workflow builds the docs and publishes `docs/dist` through the Pages actions; enable **Settings → Pages → Source: GitHub Actions** once. `M2_SITE` and `M2_BASE` are set from the Pages configuration, so project sites work under their subpath. For a manual build, set them yourself:
+
+  ```sh
+  M2_SITE=https://<owner>.github.io M2_BASE=/<repo> bun run build
+  ```
+
 - **Netlify / Vercel** — build command `bun run build`, output `dist`.
 - **Cloudflare Pages** — same, with Bun as the package manager.
 
