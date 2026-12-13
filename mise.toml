@@ -1,5 +1,6 @@
 [tools]
 bun = "1.4.4"
+"github:chattocorp/sweet-release" = "latest"
 
 [tasks.install]
 description = "Install workspace dependencies"
