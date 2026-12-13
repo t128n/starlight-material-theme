@@ -16,6 +16,10 @@ Last updated: 2026-12-06. Historical record: claims are dated and cite the commi
 
 - [Visual language](practices/visual-language.md) — sidebar, TOC, header, code frames, content spacing rules learned from review.
 
+## Triage
+
+- [Issues #2–#5, 2026-12-13](triage/2026-12-13-issues-2-5.md) — #2 bug ready-for-agent; #3/#4/#5 enhancement ready-for-human (decisions pending).
+
 ## Audits
 
 - [M2 audit, 2026-12-06](audits/2026-12-06-m2-audit.md) — accepted fixes, deliberate divergences, verification gaps.
