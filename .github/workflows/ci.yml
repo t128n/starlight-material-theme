@@ -42,12 +42,22 @@ jobs:
     if: needs.tag.outputs.tags != '[]'
     permissions:
       contents: read
-      id-token: write # Required for npm trusted publishing (OIDC) in publish.yml
+      actions: write # To dispatch publish.yml (see below)
     strategy:
       matrix:
         release: ${{ fromJSON(needs.tag.outputs.tags) }}
       fail-fast: false
-    uses: ./.github/workflows/publish.yml
-    with:
-      tag: ${{ matrix.release.tag }}
-      commit: ${{ matrix.release.commit }}
+    runs-on: ubuntu-latest
+    steps:
+      # Dispatch publish.yml at the tag instead of calling it as a reusable
+      # workflow: npm trusted publishing validates the top-level workflow
+      # filename (publish.yml in the npm config), so a reusable call from
+      # ci.yml fails with E404. workflow_dispatch is exempt from the
+      # GITHUB_TOKEN event-suppression rule, so this triggers a real
+      # publish.yml run at the tag. The actual publish result is visible
+      # in that run, not in this job.
+      - name: Dispatch publish workflow for tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ matrix.release.tag }}
+        run: gh workflow run publish.yml --ref "$RELEASE_TAG"
