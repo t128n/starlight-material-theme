@@ -1,0 +1,70 @@
+name: Publish to npm
+
+on:
+  # Manual GitHub releases still publish (legacy path).
+  release:
+    types: [published]
+  workflow_dispatch:
+  # Sweet Release path: ci.yml calls this per tag created by sweet tag.yml.
+  workflow_call:
+    inputs:
+      tag:
+        type: string
+        required: true
+      commit:
+        type: string
+        required: true
+
+permissions:
+  contents: read
+  id-token: write # Required for npm trusted publishing (OIDC) and provenance
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.commit }}
+      - name: Resolve and verify tag
+        id: guard
+        run: |
+          if [ -n "${{ inputs.tag }}" ]; then
+            TAG="${{ inputs.tag }}"
+          else
+            TAG="$GITHUB_REF_NAME"
+          fi
+          case "$TAG" in
+            starlight-material-theme@*|v*) ;;
+            *)
+              echo "Tag $TAG is not a starlight-material-theme release tag; skipping."
+              echo "skip=true" >> "$GITHUB_OUTPUT"
+              exit 0
+              ;;
+          esac
+          PKG_VERSION="$(node -p "require('./packages/starlight-material-theme/package.json').version")"
+          TAG_VERSION="${TAG##*@}"
+          TAG_VERSION="${TAG_VERSION#v}"
+          if [ "$PKG_VERSION" != "$TAG_VERSION" ]; then
+            echo "Tag $TAG does not match package version $PKG_VERSION" >&2
+            exit 1
+          fi
+          echo "skip=false" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        if: steps.guard.outputs.skip != 'true'
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
+          package-manager-cache: false
+      - uses: jdx/mise-action@v2
+        if: steps.guard.outputs.skip != 'true'
+      - run: mise run install
+        if: steps.guard.outputs.skip != 'true'
+      - run: mise run check
+        if: steps.guard.outputs.skip != 'true'
+      # No NPM_TOKEN: authentication is via OIDC trusted publishing
+      # (t128n/starlight-material-theme, publish.yml, allow npm publish).
+      - name: Publish package
+        if: steps.guard.outputs.skip != 'true'
+        working-directory: packages/starlight-material-theme
+        run: npm publish --provenance --access public

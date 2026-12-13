@@ -20,7 +20,7 @@ body header .header site-search button[data-open-modal] {
   display: grid;
   place-items: center;
   justify-content: center;
-  border-radius: 4px;
+  border-radius: var(--m2-radius);
 }
 
 body header .header site-search button[data-open-modal] > span,

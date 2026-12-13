@@ -10,7 +10,37 @@ description: Plugin options for the Material 2 Starlight theme.
 - **Type:** `string` (hex)
 - **Default:** `#6200ee`
 
-Seed colour for the M2 palette. The plugin derives the 700 and 50 tones, the dark-mode accent and the contrast chrome surfaces from it.
+Seed colour for the M2 palette. The plugin derives the 700 and 50 tones, the dark-mode accent and the contrast chrome surfaces from it. Shorthand for `theme.palette.primary.main`; an explicit seed wins over ambient `--mui-*` CSS variables.
+
+### `theme`
+
+- **Type:** `MuiThemeInput` (plain object, MUI-shaped subset)
+- **Default:** `undefined`
+
+Maps MUI tokens onto plugin tokens (light scheme; dark accent derives from `primary.main` or `primary.light`):
+
+| `theme` path                              | Token(s)                                                        |
+| ----------------------------------------- | --------------------------------------------------------------- |
+| `palette.primary.main`                    | `--m2-primary`, `--sl-color-accent`, `--sl-color-text-accent`, `--m2-chrome-nav` |
+| `palette.primary.dark`                    | `--m2-primary-700`, `--sl-color-accent-high`, `--m2-chrome-sidebar` |
+| `palette.primary.light`                   | dark-mode `--sl-color-accent`                                   |
+| `palette.primary.contrastText`            | `--m2-on-primary`, `--m2-on-chrome`                             |
+| `palette.background.default` / `.paper`   | `--sl-color-bg` / `--sl-color-bg-nav`, `--sl-color-bg-sidebar`  |
+| `palette.text.primary` / `.secondary` / `.disabled` | `--sl-color-text` (+ gray-1/white) / gray-2/3 / gray-4 |
+| `palette.divider`                         | `--sl-color-hairline`, `--sl-color-hairline-shade`, `--m2-divider` |
+| `palette.action.hover` / `.active`        | `--m2-hover` / `--m2-active`                                    |
+| `shape.borderRadius`                      | `--m2-radius` (also the Expressive Code frame radius)           |
+| `typography.fontFamily` / `.fontSize`     | `--sl-font` / `--sl-text-body`                                  |
+| `shadows[1,2,4,6,8]`                      | `--m2-shadow-1/2/4/6/8`                                         |
+
+No `@mui/material` import is required. With MUI CSS variables (`createTheme({ cssVariables: true })`) already on the page, the plugin also consumes `--mui-palette-primary-main/-dark/-light/-contrastText`, `--mui-palette-background-default/-paper`, `--mui-palette-text-*`, `--mui-palette-divider`, `--mui-palette-action-hover/-active`, `--mui-shape-borderRadius` and `--mui-typography-fontFamily` directly. Invalid values are dropped with a plugin warning.
+
+### `tokens`
+
+- **Type:** `{ light?: Record<string, string>; dark?: Record<string, string> }`
+- **Default:** `undefined`
+
+Raw CSS-variable overrides, applied after all derived values. Keys must be custom property names (`--…`); values containing `;`, `{`, `}` or `url(` are rejected.
 
 ### `chrome`
 
@@ -59,11 +89,13 @@ The plugin adds one `<style>` tag to every page. It sets:
 | `--m2-chrome-sidebar`   | Contrast sidebar                  |
 | `--m2-on-primary`       | Text on primary buttons           |
 
-Override any of them in your own CSS after Starlight loads to customise further.
+The stylesheet also consumes `--m2-radius` (all 4dp radii, `--pagefind-ui-border-radius`), `--m2-shadow-1/2/4/6/8`, `--m2-divider`, `--m2-hover` and `--m2-active`.
+
+Precedence, highest first: your `customCss` → `tokens` → explicit `theme` / `primary` → `--mui-*` variables → built-in defaults. The plugin stylesheet loads before your `customCss` and declares its defaults at `:where(:root)` specificity, so plain `:root { … }` overrides in your CSS win without `!important`.
 
 ## Expressive Code
 
-The plugin sets Material's light and dark Shiki themes and a 4dp frame radius. Pass your own `expressiveCode` config to Starlight to override those values — user options win.
+The plugin sets Material's light and dark Shiki themes and a frame radius of `var(--m2-radius)`. Pass your own `expressiveCode` config to Starlight to override those values — user options win.
 
 ## Peer version
 

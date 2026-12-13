@@ -14,7 +14,8 @@ const appBar =
 const search = process.env.M2_SEARCH === 'button' ? 'button' : 'field';
 
 export default defineConfig({
-  site: 'https://starlight-material-theme.example.com',
+  site: process.env.M2_SITE ?? 'https://starlight-material-theme.example.com',
+  base: process.env.M2_BASE || '/',
   outDir: process.env.M2_OUT ?? './dist',
   integrations: [
     starlight({
@@ -23,7 +24,7 @@ export default defineConfig({
       favicon: '/favicon.svg',
       logo: { src: './src/assets/logo.svg', alt: 'Starlight Material' },
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/' }],
-      customCss: ['./src/styles/fonts.css'],
+      customCss: ['./src/styles/fonts.css', './src/styles/variants.css'],
       plugins: [
         material({
           chrome,
@@ -40,6 +41,7 @@ export default defineConfig({
             { label: 'Getting started', slug: 'getting-started' },
             { label: 'Theming', slug: 'theming' },
             { label: 'Components', slug: 'components' },
+            { label: 'Variants', slug: 'variants' },
           ],
         },
         {

@@ -13,6 +13,49 @@ material({ primary: '#00695c' });
 
 The default is the Material baseline purple, `#6200ee`. The derived values are injected as CSS custom properties, so they can still be overridden in your own stylesheet.
 
+## Your own tokens (MUI-shaped `theme`)
+
+Pass an MUI-shaped theme subset as `theme` — palette, shape, typography and shadows map onto the plugin's `--m2-*` / `--sl-*` tokens. It is a plain object: values from `createTheme({...})` work, but `@mui/material` is not required or imported.
+
+```js
+material({
+  theme: {
+    palette: {
+      primary: { main: '#1976d2', dark: '#1565c0', contrastText: '#ffffff' },
+      background: { default: '#fafafa', paper: '#ffffff' },
+      text: { primary: 'rgba(0,0,0,0.87)', secondary: 'rgba(0,0,0,0.6)' },
+      divider: 'rgba(0,0,0,0.12)',
+      action: { hover: 'rgba(0,0,0,0.04)', active: 'rgba(0,0,0,0.54)' },
+    },
+    shape: { borderRadius: 8 },
+    typography: { fontFamily: 'Inter, sans-serif' },
+  },
+});
+```
+
+`theme` describes the light scheme. The dark accent derives from `primary.main`, or from `primary.light` when given. Invalid colour values are ignored with a warning, never emitted into the page.
+
+For anything `theme` does not model, use the raw escape hatch:
+
+```js
+material({ tokens: { light: { '--sl-color-bg': '#fdfdfd' }, dark: { '--sl-color-bg': '#101010' } } });
+```
+
+## MUI on top (CSS variables)
+
+If you already run MUI with CSS variables on the same pages, do nothing: the plugin consumes `--mui-palette-*`, `--mui-shape-borderRadius` and `--mui-typography-fontFamily` when they are present.
+
+```js
+// @mui/material — emits :root { --mui-palette-primary-main: …; … }
+createTheme({ cssVariables: true });
+```
+
+An explicit `primary` or `theme.palette.primary.main` wins over the ambient `--mui-*` values; your own CSS (below) wins over both.
+
+## Override precedence
+
+Highest first: your `customCss` → `tokens` → explicit `theme` / `primary` → `--mui-*` variables → built-in Material 2 defaults. The plugin loads its stylesheet before your `customCss` and declares defaults at `:where(:root)` specificity, so a plain `:root { --sl-color-accent: … }` in your CSS always wins — no `!important`, no specificity tricks.
+
 ## Chrome
 
 `chrome` selects how much of the shell is coloured:

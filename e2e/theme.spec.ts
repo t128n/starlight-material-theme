@@ -101,6 +101,44 @@ test.describe('landing page', () => {
   });
 });
 
+test.describe('theming', () => {
+  test('user CSS overrides generated tokens', async ({ page }) => {
+    await open(page, FLAT, '/getting-started/');
+    await page.addStyleTag({ content: ':root { --sl-color-accent: #ff0000; }' });
+    const accent = await page.evaluate(() =>
+      getComputedStyle(document.documentElement).getPropertyValue('--sl-color-accent').trim(),
+    );
+    expect(accent).toBe('#ff0000');
+  });
+
+  test('MUI CSS variables drive the accent when no seed is passed', async ({ page }) => {
+    await open(page, FLAT, '/getting-started/');
+    await page.addStyleTag({ content: ':root { --mui-palette-primary-main: #00ff00; }' });
+    const color = await page.evaluate(() => {
+      const probe = document.createElement('span');
+      probe.style.color = 'var(--sl-color-accent)';
+      document.body.append(probe);
+      const resolved = getComputedStyle(probe).color;
+      probe.remove();
+      return resolved;
+    });
+    expect(color).toBe('rgb(0, 255, 0)');
+  });
+});
+
+test.describe('icons', () => {
+  test('interface icons use Material Symbols', async ({ page }) => {
+    await open(page, FLAT, '/getting-started/');
+    const icon = page.locator('.material-symbols-outlined').first();
+    await expect(icon).toBeVisible();
+    await expect(icon).toHaveCSS('font-family', /Material Symbols Outlined/);
+    expect(
+      await page.evaluate(() => document.fonts.check('24px "Material Symbols Outlined"')),
+      'Material Symbols font is loaded'
+    ).toBe(true);
+  });
+});
+
 test.describe('accessibility', () => {
   for (const [name, base, theme] of [
     ['flat light', FLAT, 'light'],

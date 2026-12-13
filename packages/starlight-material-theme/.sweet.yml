@@ -1,0 +1,6 @@
+# Sweet package configuration
+version: 0.1.0
+version-files:
+  - path: package.json
+    format: json
+    key: version

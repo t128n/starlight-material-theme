@@ -3,6 +3,16 @@
   "version": "0.1.0",
   "license": "MIT",
   "description": "Material Design 2 theme for Astro Starlight.",
+  "author": "t128n",
+  "homepage": "https://t128n.github.io/starlight-material-theme/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/t128n/starlight-material-theme.git",
+    "directory": "packages/starlight-material-theme"
+  },
+  "bugs": {
+    "url": "https://github.com/t128n/starlight-material-theme/issues"
+  },
   "type": "module",
   "exports": {
     ".": "./index.ts",
@@ -15,9 +25,29 @@
     "./components/Header": "./components/Header.astro",
     "./package.json": "./package.json"
   },
-  "files": ["index.ts", "libs", "styles", "components", "README.md"],
-  "sideEffects": ["*.css"],
-  "keywords": ["starlight", "theme", "material", "material-design", "astro", "documentation"],
+  "files": [
+    "index.ts",
+    "libs",
+    "integrations",
+    "components",
+    "styles",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": [
+    "*.css"
+  ],
+  "keywords": [
+    "starlight",
+    "theme",
+    "material",
+    "material-design",
+    "astro",
+    "documentation"
+  ],
+  "dependencies": {
+    "material-symbols": "^0.50.0"
+  },
   "peerDependencies": {
     "@astrojs/starlight": "^0.43.0"
   },

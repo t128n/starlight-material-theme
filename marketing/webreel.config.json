@@ -1,0 +1,55 @@
+{
+  "$schema": "https://webreel.dev/schema/v1.json",
+  "outDir": "../docs/public/variants/",
+  "viewport": { "width": 1440, "height": 900 },
+  "theme": {
+    "hud": { "fontSize": 28 }
+  },
+  "videos": {
+    "flat-dark": {
+      "url": "http://localhost:4321/",
+      "waitFor": "h1",
+      "output": "flat-dark.mp4",
+      "steps": [
+        { "action": "select", "selector": "starlight-theme-select select", "value": "dark", "label": "Dark theme", "delay": 600 },
+        { "action": "pause", "ms": 900 },
+        { "action": "screenshot", "output": "../docs/public/variants/flat-dark-landing.png" },
+        { "action": "navigate", "url": "http://localhost:4321/getting-started/", "delay": 900 },
+        { "action": "screenshot", "output": "../docs/public/variants/flat-dark-docs.png" },
+        { "action": "scroll", "y": 420, "delay": 700 },
+        { "action": "scroll", "y": 900, "delay": 700 },
+        { "action": "pause", "ms": 800 }
+      ]
+    },
+    "contrast-light": {
+      "url": "http://localhost:4322/",
+      "waitFor": "h1",
+      "output": "contrast-light.mp4",
+      "steps": [
+        { "action": "select", "selector": "starlight-theme-select select", "value": "light", "label": "Light theme", "delay": 600 },
+        { "action": "pause", "ms": 900 },
+        { "action": "screenshot", "output": "../docs/public/variants/contrast-light-landing.png" },
+        { "action": "navigate", "url": "http://localhost:4322/getting-started/", "delay": 900 },
+        { "action": "screenshot", "output": "../docs/public/variants/contrast-light-docs.png" },
+        { "action": "scroll", "y": 420, "delay": 700 },
+        { "action": "scroll", "y": 900, "delay": 700 },
+        { "action": "pause", "ms": 800 }
+      ]
+    },
+    "contrast-dark": {
+      "url": "http://localhost:4322/",
+      "waitFor": "h1",
+      "output": "contrast-dark.mp4",
+      "steps": [
+        { "action": "select", "selector": "starlight-theme-select select", "value": "dark", "label": "Dark theme", "delay": 600 },
+        { "action": "pause", "ms": 900 },
+        { "action": "screenshot", "output": "../docs/public/variants/contrast-dark-landing.png" },
+        { "action": "navigate", "url": "http://localhost:4322/getting-started/", "delay": 900 },
+        { "action": "screenshot", "output": "../docs/public/variants/contrast-dark-docs.png" },
+        { "action": "scroll", "y": 420, "delay": 700 },
+        { "action": "scroll", "y": 900, "delay": 700 },
+        { "action": "pause", "ms": 800 }
+      ]
+    }
+  }
+}

@@ -8,6 +8,7 @@
     "dev": "bun run --cwd docs dev",
     "build": "bun run --cwd docs build",
     "check": "bun run --cwd docs check",
+    "test:unit": "bun test packages/starlight-material-theme/libs",
     "preview:flat": "bun scripts/static-server.ts docs/dist/flat 4321",
     "preview:contrast": "bun scripts/static-server.ts docs/dist/contrast 4322",
     "preview:appbar-logo": "bun scripts/static-server.ts docs/dist/appbar-logo 4323",
@@ -20,6 +21,7 @@
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.10.2",
-    "@playwright/test": "1.63.0"
+    "@playwright/test": "1.63.0",
+    "webreel": "^0.1.4"
   }
 }
