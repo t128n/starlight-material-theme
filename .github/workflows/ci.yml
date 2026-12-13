@@ -29,6 +29,9 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     permissions:
       contents: write
+      # Tag pushes whose history includes workflow changes are rejected
+      # for GitHub Apps without this scope (blocked the 0.2.0 tag push).
+      workflows: write
     uses: chattocorp/sweet-release/.github/workflows/tag.yml@32ce240b9afb100b139955afc16d4f2d169d0d30
 
   publish:
