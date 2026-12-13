@@ -30,6 +30,12 @@ jobs:
     permissions:
       contents: write
     uses: chattocorp/sweet-release/.github/workflows/tag.yml@32ce240b9afb100b139955afc16d4f2d169d0d30
+    secrets:
+      # Tag pushes whose range includes workflow changes are rejected for
+      # GITHUB_TOKEN (GitHub Apps cannot push workflow files; there is no
+      # `workflows` job permission). A PAT with the workflows scope fixes
+      # those pushes; without the secret, fall back to GITHUB_TOKEN.
+      release-token: ${{ secrets.RELEASE_PR_TOKEN || github.token }}
 
   publish:
     needs: tag
