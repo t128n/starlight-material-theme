@@ -1,6 +1,6 @@
 // Build-if-missing wrapper around static-server.ts for `preview:*` scripts.
-// The caller sets M2_CHROME/M2_OUT (see package.json) so the build below
-// produces exactly the variant being served. Warm runs skip the build.
+// The caller sets M2_CHROME/M2_APPBAR/M2_SEARCH/M2_OUT (see package.json)
+// so the build below produces exactly the variant being served. Warm runs skip the build.
 import { existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 

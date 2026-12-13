@@ -11,7 +11,11 @@
     "test:unit": "bun test packages/starlight-material-theme/libs",
     "preview:flat": "M2_CHROME=flat M2_OUT=dist/flat bun scripts/preview.ts docs/dist/flat 4321",
     "preview:contrast": "M2_CHROME=contrast M2_OUT=dist/contrast bun scripts/preview.ts docs/dist/contrast 4322",
-    "build:test": "M2_CHROME=flat M2_OUT=dist/flat bun run --cwd docs build && M2_CHROME=contrast M2_OUT=dist/contrast bun run --cwd docs build",
+    "preview:appbar-logo": "M2_APPBAR=centered-logo M2_OUT=dist/appbar-logo bun scripts/preview.ts docs/dist/appbar-logo 4323",
+    "preview:search-right": "M2_APPBAR=search-right M2_OUT=dist/search-right bun scripts/preview.ts docs/dist/search-right 4324",
+    "preview:search-button": "M2_APPBAR=centered-logo M2_SEARCH=button M2_OUT=dist/search-button bun scripts/preview.ts docs/dist/search-button 4325",
+    "preview:two-logos": "M2_APPBAR=two-logos M2_OUT=dist/two-logos bun scripts/preview.ts docs/dist/two-logos 4326",
+    "build:test": "M2_CHROME=flat M2_OUT=dist/flat bun run --cwd docs build && M2_CHROME=contrast M2_OUT=dist/contrast bun run --cwd docs build && M2_APPBAR=centered-logo M2_OUT=dist/appbar-logo bun run --cwd docs build && M2_APPBAR=search-right M2_OUT=dist/search-right bun run --cwd docs build && M2_APPBAR=centered-logo M2_SEARCH=button M2_OUT=dist/search-button bun run --cwd docs build && M2_APPBAR=two-logos M2_OUT=dist/two-logos bun run --cwd docs build",
     "test": "bun run build:test && playwright test",
     "test:update": "bun run build:test && playwright test --update-snapshots"
   },

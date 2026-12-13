@@ -19,6 +19,10 @@
     "./styles/tokens": "./styles/tokens.css",
     "./styles/contrast": "./styles/contrast.css",
     "./styles/appbar-centered-logo": "./styles/appbar-centered-logo.css",
+    "./styles/appbar-search-right": "./styles/appbar-search-right.css",
+    "./styles/search-button": "./styles/search-button.css",
+    "./styles/appbar-two-logos": "./styles/appbar-two-logos.css",
+    "./components/Header": "./components/Header.astro",
     "./package.json": "./package.json"
   },
   "files": [

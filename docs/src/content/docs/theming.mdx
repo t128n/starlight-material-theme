@@ -71,6 +71,39 @@ material({ chrome: 'contrast' });
 
 The contrast chrome keeps white-on-primary text and swaps the logo to a white silhouette. Both variants honour light and dark mode.
 
+## App bar
+
+`appBar` selects the header layout, independently of `chrome`:
+
+| Value             | Left              | Centre        | Right                   |
+| ----------------- | ----------------- | ------------- | ----------------------- |
+| `centered-search` | Logo + title text | Search field  | Social + theme icons    |
+| `centered-logo`   | Title text        | Logo icon     | Search + social + theme |
+| `search-right`    | Logo + title text | —             | Search + social + theme |
+| `two-logos`       | Logo + title text | Logo icon     | Search + social + theme |
+
+```js
+material({ appBar: 'centered-logo' });
+```
+
+With `centered-logo` the icon sits on the exact page centre and the search field joins the right-hand icons. Narrower than 64rem it falls back to `centered-search` (whole title left, search centred) so the icon cannot overlap the search field. With `search-right` the whole title stays left and only the search field moves to the right-hand cluster. With `two-logos` the title stays left and a different logo you supply via `centerLogo` is centred on the page (`[logo] text … [other logo] … [search] [icons]`); the plugin swaps in its own Header fork for that slot — a custom Header override disables the centre logo with a warning — and below 72rem it falls back to the default layout.
+
+```js
+import emblem from './src/assets/emblem.svg';
+
+material({ appBar: 'two-logos', centerLogo: emblem });
+```
+
+## Search trigger
+
+`search` selects how search is opened, in any app-bar layout:
+
+```js
+material({ search: 'button' });
+```
+
+`'field'` (default) shows a text field with placeholder and shortcut hint. `'button'` shows only the search icon as a button; clicking it — or pressing the shortcut — opens the same Material-styled search dialog.
+
 ## Dark mode
 
 Material 2 dark surfaces (`#121212`) replace the white ones when Starlight's theme select is set to dark or auto. Elevation is expressed through tonal surfaces rather than shadows.

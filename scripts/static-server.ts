@@ -8,6 +8,10 @@ const port = Number(process.argv[3] ?? 4321);
 const BUILDS: Record<string, string> = {
   flat: 'M2_CHROME=flat M2_OUT=dist/flat bun run --cwd docs build',
   contrast: 'M2_CHROME=contrast M2_OUT=dist/contrast bun run --cwd docs build',
+  'appbar-logo': 'M2_APPBAR=centered-logo M2_OUT=dist/appbar-logo bun run --cwd docs build',
+  'search-right': 'M2_APPBAR=search-right M2_OUT=dist/search-right bun run --cwd docs build',
+  'search-button': 'M2_APPBAR=centered-logo M2_SEARCH=button M2_OUT=dist/search-button bun run --cwd docs build',
+  'two-logos': 'M2_APPBAR=two-logos M2_OUT=dist/two-logos bun run --cwd docs build',
 };
 if (!existsSync(join(root, 'index.html'))) {
   const build = BUILDS[basename(root)] ?? 'bun run build:test';
