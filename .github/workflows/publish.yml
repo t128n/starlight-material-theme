@@ -49,6 +49,11 @@ jobs:
             echo "Tag $TAG does not match package version $PKG_VERSION" >&2
             exit 1
           fi
+          if npm view "starlight-material-theme@${PKG_VERSION}" version >/dev/null 2>&1; then
+            echo "starlight-material-theme@${PKG_VERSION} already published; skipping."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           echo "skip=false" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@v4
         if: steps.guard.outputs.skip != 'true'
