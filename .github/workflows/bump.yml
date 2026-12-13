@@ -14,10 +14,13 @@ jobs:
     uses: chattocorp/sweet-release/.github/workflows/bump.yml@32ce240b9afb100b139955afc16d4f2d169d0d30
     with:
       base-branch: main
-      # Without RELEASE_PR_TOKEN the reusable workflow dies detecting the
-      # token owner (`gh api user` with an empty GH_TOKEN). Falling back to
-      # GITHUB_TOKEN keeps Bump working; set the PAT secret to get release
-      # PRs that trigger CI.
-      pr-author: ${{ secrets.RELEASE_PR_TOKEN == '' && 'github-actions[bot]' || '' }}
+      # Run as github-actions[bot] on GITHUB_TOKEN (repo setting allows
+      # Actions to create PRs). The secrets context is not available in
+      # `with:`, so the author cannot be conditional on RELEASE_PR_TOKEN;
+      # without an explicit author the reusable workflow dies running
+      # `gh api user` with an empty token. Release PRs created this way
+      # do not trigger CI (GitHub restriction) — merge after checking the
+      # plan locally with `sweet doctor`/`sweet status`.
+      pr-author: github-actions[bot]
     secrets:
       release-token: ${{ secrets.RELEASE_PR_TOKEN || github.token }}
