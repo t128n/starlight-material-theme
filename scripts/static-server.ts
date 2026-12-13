@@ -1,8 +1,19 @@
 // Minimal static file server for the built docs used by Playwright.
-import { join, normalize, resolve } from 'node:path';
+import { existsSync } from 'node:fs';
+import { basename, join, normalize, resolve } from 'node:path';
 
 const root = resolve(process.argv[2] ?? 'docs/dist');
 const port = Number(process.argv[3] ?? 4321);
+
+const BUILDS: Record<string, string> = {
+  flat: 'M2_CHROME=flat M2_OUT=dist/flat bun run --cwd docs build',
+  contrast: 'M2_CHROME=contrast M2_OUT=dist/contrast bun run --cwd docs build',
+};
+if (!existsSync(join(root, 'index.html'))) {
+  const build = BUILDS[basename(root)] ?? 'bun run build:test';
+  console.error(`No build output at ${root}. Build it first:\n  ${build}`);
+  process.exit(1);
+}
 
 const TYPES: Record<string, string> = {
   html: 'text/html; charset=utf-8',
