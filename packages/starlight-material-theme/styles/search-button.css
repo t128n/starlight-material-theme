@@ -1,0 +1,38 @@
+/* Starlight Material 2 theme — `search: 'button'`.
+   Loaded by the plugin only for that option, before the app-bar variant
+   stylesheet. The search trigger becomes an icon-only button in every
+   app-bar variant; clicking it opens the same search dialog.
+
+   Sizing uses a `body`-prefixed selector so the fixed icon-button size
+   wins over the variant stylesheets' field width (`flex: 0 1 20rem`),
+   while margins stay at normal specificity: the variant stylesheets load
+   after this file and reset the end margin so the button joins the
+   right-hand cluster instead of centring in the free space. In the
+   default `centered-search` grid the auto margins centre the button in
+   the search column. */
+
+body header .header site-search button[data-open-modal] {
+  flex: 0 0 2.5rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  min-width: 2.5rem;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  justify-content: center;
+  border-radius: var(--m2-radius);
+}
+
+body header .header site-search button[data-open-modal] > span,
+body header .header site-search button[data-open-modal] > kbd {
+  display: none;
+}
+
+body header .header site-search button[data-open-modal] svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+header .header site-search button[data-open-modal] {
+  margin-inline: auto;
+}

@@ -30,6 +30,9 @@ export default defineConfig({
 | `theme`   | MUI-shaped object     | —          | Your tokens on top: `palette.*`, `shape.borderRadius`, `typography.*`, `shadows[]` (plain object, no `@mui/material` needed) |
 | `tokens`  | `{ light?, dark? }`   | —          | Raw CSS-variable overrides, applied last                 |
 | `chrome`  | `'flat' \| 'contrast'` | `'flat'`  | White surfaces, or primary-coloured app bar and sidebar  |
+| `appBar`  | `'centered-search' \| 'centered-logo' \| 'search-right' \| 'two-logos'` | `'centered-search'` | Search centred; logo centred; title left + search right; or title left + different centred logo + search right |
+| `centerLogo` | `string \| { src, width?, height? }` | — | Centre asset for `two-logos` (imported image or URL); falls back to site logo |
+| `search`  | `'field' \| 'button'` | `'field'` | Search text field, or icon-only button opening the search dialog |
 
 ```js
 material({
