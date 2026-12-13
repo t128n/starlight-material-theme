@@ -97,8 +97,13 @@ export function buildPalette(primary: string): MaterialPalette {
   };
 }
 
+/**
+ * @deprecated Kept for internal callers; `themeCss(resolveTheme(...))` is the
+ * full token path. Selectors are plain `:root` / `[data-theme='dark']` so user
+ * `customCss` (loaded after the plugin) can override with equal specificity.
+ */
 export function paletteCss(palette: MaterialPalette): string {
-  return `:root:root {
+  return `:root {
   --sl-color-accent: ${palette.primary};
   --sl-color-accent-high: ${palette.primary700};
   --sl-color-accent-low: ${palette.primary50};
@@ -111,7 +116,7 @@ export function paletteCss(palette: MaterialPalette): string {
   --m2-chrome-sidebar: ${palette.primary700};
   --m2-on-chrome: ${palette.onPrimary};
 }
-[data-theme='dark']:root {
+[data-theme='dark'] {
   --sl-color-accent: ${palette.darkAccent};
   --sl-color-accent-high: ${palette.darkAccentHigh};
   --sl-color-accent-low: ${palette.darkLow};
