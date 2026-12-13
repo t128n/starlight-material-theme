@@ -16,11 +16,13 @@ header.header {
   border-inline-end: 0;
 }
 
-header.header .site-title img {
+header.header .site-title img,
+header.header .m2-center-logo img {
   display: none;
 }
 
-header.header .site-title::before {
+header.header .site-title::before,
+header.header .m2-center-logo::before {
   content: 'SL';
   display: grid;
   place-items: center;

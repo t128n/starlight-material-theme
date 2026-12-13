@@ -1,0 +1,33 @@
+/* Starlight Material 2 theme — `appBar: 'search-right'` layout.
+   Loaded by the plugin only for that variant, after `tokens`/`contrast`
+   (and after `search-button`, whose sizing wins over the field width here).
+
+   Whole title (logo + text) stays left; the search field moves to the
+   right-hand cluster with the social/theme icons. Starlight's
+   `site-search` is `display: contents`, so the button is the flex item
+   and an auto start margin pushes the cluster to the right edge. */
+
+@media screen and (min-width: 50rem) {
+  header .header {
+    display: flex;
+    gap: 1.25rem;
+  }
+
+  header .header > div:has(> site-search) {
+    display: contents;
+  }
+
+  header .header site-search button[data-open-modal] {
+    order: 3;
+    flex: 0 1 20rem;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    margin-inline-start: auto;
+    margin-inline-end: 0;
+  }
+
+  header .header .right-group {
+    order: 4;
+  }
+}

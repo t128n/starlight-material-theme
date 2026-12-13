@@ -28,6 +28,9 @@ export default defineConfig({
 | --------- | --------------------- | ---------- | -------------------------------------------------------- |
 | `primary` | hex string            | `#6200ee`  | M2 seed colour; derives accents, tonal surfaces and chrome |
 | `chrome`  | `'flat' \| 'contrast'` | `'flat'`  | White surfaces, or primary-coloured app bar and sidebar  |
+| `appBar`  | `'centered-search' \| 'centered-logo' \| 'search-right' \| 'two-logos'` | `'centered-search'` | Search centred; logo centred; title left + search right; or title left + different centred logo + search right |
+| `centerLogo` | `string \| { src, width?, height? }` | — | Centre asset for `two-logos` (imported image or URL); falls back to site logo |
+| `search`  | `'field' \| 'button'` | `'field'` | Search text field, or icon-only button opening the search dialog |
 
 ## Fonts
 

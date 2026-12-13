@@ -1,0 +1,55 @@
+/* Starlight Material 2 theme — `appBar: 'two-logos'` layout.
+   Loaded by the plugin only for that variant, after `tokens`/`contrast`
+   (and after `search-button`). The plugin also swaps in the theme's
+   Header component, which renders a decorative `.m2-center-logo` slot
+   holding the centre logo (the `centerLogo` asset, or the site logo as fallback).
+
+   Whole title (logo + text) stays left, a second logo icon sits centred
+   on the page, and search joins the right-hand cluster. Only applied at
+   >=72rem: below that the centred icon would collide with the search
+   cluster, so narrower viewports keep the default layout. */
+
+.m2-center-logo {
+  display: none;
+}
+
+@media screen and (min-width: 72rem) {
+  header .header {
+    display: flex;
+    position: relative;
+    gap: 1.25rem;
+  }
+
+  header .header .m2-center-logo {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    line-height: 0;
+  }
+
+  header .header .m2-center-logo img {
+    width: 2rem;
+    height: 2rem;
+    object-fit: contain;
+  }
+
+  header .header > div:has(> site-search) {
+    display: contents;
+  }
+
+  header .header site-search button[data-open-modal] {
+    order: 3;
+    flex: 0 1 20rem;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    margin-inline-start: auto;
+    margin-inline-end: 0;
+  }
+
+  header .header .right-group {
+    order: 4;
+  }
+}

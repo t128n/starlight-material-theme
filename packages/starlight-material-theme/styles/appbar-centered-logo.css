@@ -1,0 +1,67 @@
+/* Starlight Material 2 theme — `appBar: 'centered-logo'` layout.
+   Loaded by the plugin only for that variant, after `tokens`/`contrast`.
+
+   Site title text stays left, the logo icon is centred on the page, and
+   search + social/theme icons cluster at the right. The title/search
+   wrappers (and Starlight's own `site-search`, which is `display: contents`)
+   become `display: contents` so their children lay out as a single row;
+   the icon is taken out of flow and centred absolutely, which keeps it on
+   the page centre regardless of the side clusters.
+
+   Only applied at >=64rem: below that the centred icon would collide
+   with the right-hand search cluster, so narrower viewports keep the
+   default `centered-search` layout (whole title left, search centred). */
+
+@media screen and (min-width: 64rem) {
+  header .header {
+    display: flex;
+    position: relative;
+    gap: 1.25rem;
+  }
+
+  header .header .title-wrapper,
+  header .header .site-title,
+  header .header > div:has(> site-search) {
+    display: contents;
+  }
+
+  /* Title text: left edge. */
+  header .header .site-title span {
+    order: 1;
+    min-width: 0;
+  }
+
+  /* Logo icon: exact page centre, out of flow. The contrast chrome paints
+     its badge as `.site-title::before` instead of the <img>, so centre both. */
+  header .header .site-title img,
+  header .header .site-title::before {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  /* `display: contents` drops the anchor's focus ring; put it on the text. */
+  header .header .site-title:focus-visible span {
+    outline: 2px solid var(--sl-color-accent);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  /* Search field: `site-search` itself is display:contents in Starlight,
+     so the button is the flex item. Auto margin pushes it (and the
+     right-hand icons after it) to the right edge. */
+  header .header site-search button[data-open-modal] {
+    order: 3;
+    flex: 0 1 20rem;
+    width: auto;
+    max-width: none;
+    min-width: 0;
+    margin-inline-start: auto;
+    margin-inline-end: 0;
+  }
+
+  header .header .right-group {
+    order: 4;
+  }
+}

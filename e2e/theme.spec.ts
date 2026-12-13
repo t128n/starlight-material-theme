@@ -3,6 +3,10 @@ import { expect, test, type Page } from '@playwright/test';
 
 const FLAT = 'http://localhost:4321';
 const CONTRAST = 'http://localhost:4322';
+const APPBAR_LOGO = 'http://localhost:4323';
+const SEARCH_RIGHT = 'http://localhost:4324';
+const SEARCH_BUTTON = 'http://localhost:4325';
+const TWO_LOGOS = 'http://localhost:4326';
 
 async function open(page: Page, base: string, path: string, theme: 'light' | 'dark' = 'light') {
   await page.addInitScript((value) => localStorage.setItem('starlight-theme', value), theme);
@@ -31,6 +35,41 @@ test.describe('docs page', () => {
   test('contrast, dark', async ({ page }) => {
     await open(page, CONTRAST, '/getting-started/', 'dark');
     await expect(page).toHaveScreenshot('docs-contrast-dark.png');
+  });
+
+  test('appbar centered-logo, light', async ({ page }) => {
+    await open(page, APPBAR_LOGO, '/getting-started/');
+    await expect(page).toHaveScreenshot('docs-appbar-logo-light.png');
+  });
+
+  test('appbar centered-logo, dark', async ({ page }) => {
+    await open(page, APPBAR_LOGO, '/getting-started/', 'dark');
+    await expect(page).toHaveScreenshot('docs-appbar-logo-dark.png');
+  });
+
+  test('appbar search-right, light', async ({ page }) => {
+    await open(page, SEARCH_RIGHT, '/getting-started/');
+    await expect(page).toHaveScreenshot('docs-search-right-light.png');
+  });
+
+  test('appbar search-right, dark', async ({ page }) => {
+    await open(page, SEARCH_RIGHT, '/getting-started/', 'dark');
+    await expect(page).toHaveScreenshot('docs-search-right-dark.png');
+  });
+
+  test('search button-only, light', async ({ page }) => {
+    await open(page, SEARCH_BUTTON, '/getting-started/');
+    await expect(page).toHaveScreenshot('docs-search-button-light.png');
+  });
+
+  test('appbar two-logos, light', async ({ page }) => {
+    await open(page, TWO_LOGOS, '/getting-started/');
+    await expect(page).toHaveScreenshot('docs-two-logos-light.png');
+  });
+
+  test('appbar two-logos, dark', async ({ page }) => {
+    await open(page, TWO_LOGOS, '/getting-started/', 'dark');
+    await expect(page).toHaveScreenshot('docs-two-logos-dark.png');
   });
 
   test('flat, mobile', async ({ page }) => {

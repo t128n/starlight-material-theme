@@ -19,6 +19,33 @@ Seed colour for the M2 palette. The plugin derives the 700 and 50 tones, the dar
 
 `flat` keeps white/near-black app bar and sidebar surfaces. `contrast` fills both with the primary palette and switches text, icons and the logo to white.
 
+### `appBar`
+
+- **Type:** `'centered-search' | 'centered-logo' | 'search-right' | 'two-logos'`
+- **Default:** `'centered-search'`
+
+`centered-search` keeps logo + title at the left, centres the search field on the page, and puts social/theme icons at the right. `centered-logo` splits the title: text stays left, the logo icon is centred on the page, and search moves to the right-hand cluster with the social/theme icons. Below 64rem `centered-logo` falls back to `centered-search` so the centred icon cannot collide with the search field. `search-right` keeps the whole title at the left and puts the search field in the right-hand cluster. `two-logos` keeps the whole title at the left, centres a different logo (see `centerLogo`) on the page, and puts search in the right-hand cluster; it swaps in the theme's Header fork for the centre slot (your own Header override disables the centre logo with a warning) and falls back to the default layout below 72rem. Works with either `chrome`.
+
+### `centerLogo`
+
+- **Type:** `string | { src: string; width?: number; height?: number }`
+- **Default:** `undefined` (centre slot reuses the site logo)
+
+Asset for the centre slot of `appBar: 'two-logos'` — a different logo from the site logo at the left. Pass an imported image or a URL/path string:
+
+```js
+import emblem from './src/assets/emblem.svg';
+
+material({ appBar: 'two-logos', centerLogo: emblem });
+```
+
+### `search`
+
+- **Type:** `'field' | 'button'`
+- **Default:** `'field'`
+
+`field` renders the search trigger as a text field with placeholder and shortcut hint. `button` renders an icon-only button instead; clicking it (or pressing the shortcut) opens the same search dialog. Independent of `appBar` — combinable with every layout.
+
 ## Generated variables
 
 The plugin adds one `<style>` tag to every page. It sets:

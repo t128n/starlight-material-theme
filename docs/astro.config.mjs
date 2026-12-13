@@ -2,7 +2,16 @@ import starlight from '@astrojs/starlight';
 import { defineConfig } from 'astro/config';
 import material from 'starlight-material-theme';
 
+import centerLogo from './src/assets/emblem.svg';
+
 const chrome = process.env.M2_CHROME === 'contrast' ? 'contrast' : 'flat';
+const appBar =
+  process.env.M2_APPBAR === 'centered-logo' ||
+  process.env.M2_APPBAR === 'search-right' ||
+  process.env.M2_APPBAR === 'two-logos'
+    ? process.env.M2_APPBAR
+    : 'centered-search';
+const search = process.env.M2_SEARCH === 'button' ? 'button' : 'field';
 
 export default defineConfig({
   site: 'https://starlight-material-theme.example.com',
@@ -15,7 +24,15 @@ export default defineConfig({
       logo: { src: './src/assets/logo.svg', alt: 'Starlight Material' },
       social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/' }],
       customCss: ['./src/styles/fonts.css'],
-      plugins: [material({ chrome, primary: process.env.M2_PRIMARY })],
+      plugins: [
+        material({
+          chrome,
+          appBar,
+          search,
+          centerLogo: appBar === 'two-logos' ? centerLogo : undefined,
+          primary: process.env.M2_PRIMARY,
+        }),
+      ],
       sidebar: [
         {
           label: 'Guides',
