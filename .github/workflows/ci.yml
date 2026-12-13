@@ -5,6 +5,11 @@ on:
     branches: [main]
   pull_request:
 
+# Sweet tag.yml owns each push's commit range; never cancel or coalesce runs.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   verify:
     # macOS keeps the Playwright snapshots and font rasterisation identical to the
@@ -17,3 +22,26 @@ jobs:
       - run: bunx playwright install chromium
       - run: mise run check
       - run: mise run test
+
+  # Tag committed package versions (sweet-release), then publish to npm.
+  tag:
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    permissions:
+      contents: write
+    uses: chattocorp/sweet-release/.github/workflows/tag.yml@32ce240b9afb100b139955afc16d4f2d169d0d30
+
+  publish:
+    needs: tag
+    if: needs.tag.outputs.tags != '[]'
+    permissions:
+      contents: read
+      id-token: write # Required for npm trusted publishing (OIDC) in publish.yml
+    strategy:
+      matrix:
+        release: ${{ fromJSON(needs.tag.outputs.tags) }}
+      fail-fast: false
+    uses: ./.github/workflows/publish.yml
+    with:
+      tag: ${{ matrix.release.tag }}
+      commit: ${{ matrix.release.commit }}
