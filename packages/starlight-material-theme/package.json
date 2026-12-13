@@ -3,14 +3,25 @@
   "version": "0.1.0",
   "license": "MIT",
   "description": "Material Design 2 theme for Astro Starlight.",
+  "author": "t128n",
+  "homepage": "https://t128n.github.io/starlight-material-ui/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/t128n/starlight-material-ui.git",
+    "directory": "packages/starlight-material-theme"
+  },
+  "bugs": {
+    "url": "https://github.com/t128n/starlight-material-ui/issues"
+  },
   "type": "module",
   "exports": {
     ".": "./index.ts",
     "./styles/tokens": "./styles/tokens.css",
     "./styles/contrast": "./styles/contrast.css",
+    "./styles/appbar-centered-logo": "./styles/appbar-centered-logo.css",
     "./package.json": "./package.json"
   },
-  "files": ["index.ts", "libs", "integrations", "components", "styles", "README.md"],
+  "files": ["index.ts", "libs", "integrations", "components", "styles", "README.md", "LICENSE"],
   "sideEffects": ["*.css"],
   "keywords": ["starlight", "theme", "material", "material-design", "astro", "documentation"],
   "dependencies": {
