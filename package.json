@@ -8,6 +8,7 @@
     "dev": "bun run --cwd docs dev",
     "build": "bun run --cwd docs build",
     "check": "bun run --cwd docs check",
+    "test:unit": "bun test packages/starlight-material-theme/libs",
     "preview:flat": "bun scripts/static-server.ts docs/dist/flat 4321",
     "preview:contrast": "bun scripts/static-server.ts docs/dist/contrast 4322",
     "build:test": "M2_CHROME=flat M2_OUT=dist/flat bun run --cwd docs build && M2_CHROME=contrast M2_OUT=dist/contrast bun run --cwd docs build",
