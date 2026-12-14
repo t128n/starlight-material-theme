@@ -7,15 +7,18 @@ Rules learned from user review on 2026-12-06. Prototype source: `prototype/m2-ui
 - The sidebar is anchored to the viewport left (32px gutter), never to the centred content block. The user rejected two earlier takes as the sidebar "hugging the content".
 - Sidebar gutters at `00eac35`: 16px outer padding, 8px item padding, no nested indent — label text sits 24px from the rail edge. Earlier values (24/12 plus a 12px nested indent, text at 36px) were rejected as too much padding.
 - Reading column is 720px, centred in the space between rail and TOC; TOC column capped at the rail width (280px).
-- Header is a 64px flat app bar with a 1px hairline; no elevation in flat chrome. At `d4d1530` the search field is centred on the viewport (measured centre 720 at 1440w), not in the leftover space after the title.
+- Header is a 64px desktop app bar with a 1px hairline; no elevation in flat chrome. At `d4d1530` the search field is centred on the viewport (measured centre 720 at 1440w), not in the leftover space after the title.
+- Mobile uses a 56px app bar with a 48dp transparent menu icon button at the leading edge. The drawer is a full-height 280dp sheet with a 16dp shadow and a 32% black scrim.
 - Page title to intro gap is 16px at `d4d1530`; earlier the stacked content-panel padding left a 64px hole under the H1.
-- Contrast chrome colours the app bar primary-500 and the sidebar primary-700, with white text and a white SL mark.
+- Contrast chrome colours the app bar primary-500 and the sidebar primary-700, with white text and a white SL mark. In dark mode the app bar is primary-700 and the sidebar is 24% black over it.
+- Search: 56dp filled field at 16sp with 16dp start padding on desktop; the dialog has a 24dp shadow, 32% scrim and a 56dp outlined input (1dp hairline, 2dp accent on focus).
 
 ## Type and surfaces
 
-- Roboto ramp: 34/24/20/16/14, body 16/24, uppercase 14px buttons with 0.89px tracking, 11–12px overlines with 1px tracking.
+- Roboto ramp: 34/24/20/16/14, body 16/24/0.5, uppercase 14px buttons with 1.25px tracking, 10px overlines with 1.5px tracking.
 - Flat surfaces use hairlines; elevation only on hover (1dp → 4dp) and contrast header (4dp).
-- Cards: 1px outline, 4px radius, 40px tonal icon circle, elevation on hover.
+- Cards: 1px outline, 4px radius, 40px tonal icon circle, elevation on hover. Dark cards use a 1dp tonal surface plus a 1dp shadow.
+- Content headings: H2 24/32 with 40dp above, H3 20/32/0.15 with 32dp above, 16dp below; H4 is 16sp. Note/tip asides use the primary tonal surface with 24dp padding.
 
 ## Review findings (2026-12-06)
 

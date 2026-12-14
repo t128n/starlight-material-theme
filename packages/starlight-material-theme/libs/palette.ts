@@ -117,7 +117,7 @@ export function paletteCss(palette: MaterialPalette): string {
   --sl-color-accent-low: ${palette.darkLow};
   --sl-color-text-accent: ${palette.darkAccent};
   --m2-chrome-nav: ${palette.primary700};
-  --m2-chrome-sidebar: ${palette.primary700};
+  --m2-chrome-sidebar: color-mix(in srgb, ${palette.primary700} 76%, #000000);
   --m2-on-chrome: #ffffff;
   --m2-on-primary: ${palette.onDarkAccent};
 }`;

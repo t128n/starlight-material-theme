@@ -59,8 +59,19 @@ header.header starlight-theme-select label:hover {
   color: var(--m2-on-chrome);
 }
 
+header.header .social-icons a:hover,
 header.header starlight-theme-select label:hover {
   background-color: color-mix(in srgb, var(--m2-on-chrome) 12%, transparent);
+}
+
+/* Focus rings must stay visible on coloured chrome. */
+header.header :is(a, button, label, select):focus-visible,
+header.header starlight-theme-select label:focus-within,
+#starlight__sidebar :is(a, button, summary, select):focus-visible,
+#starlight__sidebar starlight-theme-select label:focus-within,
+.sl-menu-button:focus-visible {
+  outline: 2px solid var(--m2-on-chrome);
+  outline-offset: 2px;
 }
 
 header.header .social-icons::after {
@@ -89,10 +100,12 @@ header.header starlight-theme-select option {
     color: var(--m2-on-chrome);
   }
 
-  header.header button[data-open-modal] > kbd {
-    background-color: color-mix(in srgb, var(--m2-on-chrome) 18%, transparent);
-    border-color: color-mix(in srgb, var(--m2-on-chrome) 45%, transparent);
-    color: var(--m2-on-chrome);
+  /* A solid key cap keeps AA on the lightened hover state. */
+  header.header button[data-open-modal] > kbd,
+  header.header button[data-open-modal] > kbd > kbd {
+    background-color: var(--m2-on-chrome);
+    border-color: transparent;
+    color: var(--m2-chrome-nav);
   }
 }
 
@@ -140,12 +153,43 @@ header.header starlight-theme-select option {
   color: var(--m2-on-chrome);
 }
 
-/* The floating mobile menu button sits on top of the app bar. */
+/* The drawer's theme toggle was unreadable on coloured chrome. */
+#starlight__sidebar starlight-theme-select label {
+  color: color-mix(in srgb, var(--m2-on-chrome) 78%, transparent);
+}
+
+#starlight__sidebar starlight-theme-select label:hover {
+  background-color: color-mix(in srgb, var(--m2-on-chrome) 12%, transparent);
+  color: var(--m2-on-chrome);
+}
+
+#starlight__sidebar starlight-theme-select option {
+  background: var(--m2-chrome-sidebar);
+  color: var(--m2-on-chrome);
+}
+
+#starlight__sidebar .mobile-preferences {
+  border-top-color: color-mix(in srgb, var(--m2-on-chrome) 24%, transparent);
+}
+
+/* The mobile menu control is a transparent icon button on the chrome. */
 @media (max-width: 49.99rem) {
   .sl-menu-button,
   :root[data-theme='light'] .sl-menu-button {
-    background-color: var(--m2-on-chrome);
-    color: var(--m2-chrome-nav);
-    box-shadow: var(--m2-shadow-2);
+    background-color: transparent;
+    color: var(--m2-on-chrome);
+    box-shadow: none;
+  }
+
+  .sl-menu-button:hover,
+  :root[data-theme='light'] .sl-menu-button:hover {
+    background-color: color-mix(in srgb, var(--m2-on-chrome) 12%, transparent);
+    color: var(--m2-on-chrome);
+  }
+
+  .sl-menu-button:has(~ :popover-open),
+  :root[data-theme='light'] .sl-menu-button:has(~ :popover-open) {
+    background-color: transparent;
+    color: var(--m2-on-chrome);
   }
 }
